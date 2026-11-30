@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+.env.*.local
+npm-debug.log*
+.DS_Store
+
+# 构建缓存
+tsconfig.tsbuildinfo
+# 意外生成的嵌套空仓库
+AI-Factory/
