@@ -36,8 +36,12 @@ export type Tool = {
   featured: boolean;
   /** 可选：详情页「适合这些场景」，不填时使用兜底文案 */
   use_cases?: string[];
-  /** 可选：详情页「编辑建议」 */
+  /** 可选：详情页「使用提示」 */
   editor_note?: string;
+  /** 可选：内网 / 私有部署地址，详情页渲染成可点击的标签 */
+  internal_url?: string;
+  /** 可选：内网标签文案，默认「内网地址」 */
+  internal_label?: string;
   /** 可选：详情页下载区（技能包、规则包等） */
   download?: DownloadAsset;
 };

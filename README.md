@@ -18,7 +18,7 @@ npm run dev
 1. 在 `tools` 数组中追加工具信息。
 2. 如需新分类，在 `categories` 数组中追加分类。
 3. 工具数组的顺序就是首页默认排序（按分类成组排列）；`featured: true` 的前三项会显示在首屏精选区域，其余 featured 项在卡片上显示「编辑精选」角标。
-4. 可选字段：`use_cases`（详情页「适合这些场景」）、`editor_note`（「编辑建议」）、`download`（详情页下载区），不填则使用兜底文案或不显示。
+4. 可选字段：`use_cases`（详情页「适合这些场景」）、`editor_note`（「使用提示」）、`download`（详情页下载区），不填则使用兜底文案或不显示。
 5. 下载包放在 [`public/downloads/`](./public/downloads)，`download.url` 填 `/downloads/<文件名>`；站点是纯静态导出，只托管静态文件，不能做鉴权、计次或下载统计。外部资源（如 GitHub 仓库）直接填官方 `archive` 链接，不存副本。
 6. 自制技能包若没有独立官网，`website_url` 可省略，详情页只显示下载按钮。
 7. 新增分类时，`icon` 字段用到的 lucide 图标名需同时加到 [`components/icons.tsx`](./components/icons.tsx) 的 `iconMap` 里。

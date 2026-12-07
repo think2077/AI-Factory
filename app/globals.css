@@ -1088,6 +1088,21 @@ ul {
   color: var(--ok);
 }
 
+/* 可点击的标签：内网部署这类私有地址 */
+.tag-link {
+  text-decoration: none;
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  border: 1px solid #cfe0fb;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.tag-link:hover {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+
 .card-link {
   display: grid;
   place-items: center;

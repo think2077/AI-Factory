@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Check, Download, ExternalLink, Globe2, Sparkles } from "lucide-react";
+import { ArrowLeft, Check, Download, ExternalLink, Globe2, Server, Sparkles } from "lucide-react";
 import { Header } from "@/components/header";
 import { ToolCard } from "@/components/tool-card";
 import { getRelatedTools, getToolBySlug, tools } from "@/lib/data";
@@ -89,6 +89,17 @@ export default async function ToolDetail({ params }: { params: Promise<{ slug: s
                     <Globe2 size={13} aria-hidden="true" /> 国内可用
                   </span>
                 )}
+                {tool.internal_url && (
+                  <a
+                    className="tag tag-link"
+                    href={tool.internal_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="跳转到内网部署"
+                  >
+                    <Server size={13} aria-hidden="true" /> {tool.internal_label ?? "内网地址"}
+                  </a>
+                )}
               </div>
 
               <div className="detail-actions">
@@ -161,7 +172,7 @@ export default async function ToolDetail({ params }: { params: Promise<{ slug: s
 
           <aside className="editor-note">
             <Sparkles size={18} aria-hidden="true" />
-            <strong>编辑建议</strong>
+            <strong>使用提示</strong>
             <p>{editorNote}</p>
           </aside>
         </div>

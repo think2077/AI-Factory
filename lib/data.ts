@@ -541,6 +541,86 @@ export const tools: Tool[] = [
     ],
     editor_note: "免费 200 积分大约只够 4 个模型，单次生成比 Meshy 贵；复杂花纹和渐变贴图容易糊，高精度手办别指望它。",
   },
+  {
+    id: 79, name: "Easel", slug: "easel", tagline: "开源社媒 Agent，从找热点到发布全流程",
+    description: "浙大 REAL 实验室开源的社交媒体 Agent 工作台，把 OpenClaw、账号画像和 113 个内容技能串起来，按发现热点、策划选题、创作图文视频、发布、复盘五段推进。能直连小红书、抖音、知乎、B 站，把历史表现沉淀回账号画像。Apache-2.0，可自部署，推荐用 Web 前端。",
+    website_url: "https://github.com/ZJU-REAL/Easel", logo_url: "/logos/easel.png", category_id: 10, category_name: "智能体", category_slug: "agent",
+    internal_url: "http://192.168.2.123:7860/", internal_label: "内网地址",
+    pricing: "free", supports_chinese: true, available_in_china: true, featured: true,
+    use_cases: [
+      "一个人运营多个平台，热点发现到发布都在一个工作台里",
+      "给账号做内容画像，让 Agent 记住定位、受众和历史表现",
+      "自建社媒流水线：本地部署，内容不出内网",
+    ],
+    editor_note: "小红书自动发布可能触发平台风控，官方建议预览后手动发；GitHub 直连不稳，内网已部署的直接用内网地址。",
+  },
+  {
+    id: 80, name: "OpenBidKit 易标", slug: "openbidkit", tagline: "开源 AI 标书工具，一份标书一块钱",
+    description: "易标投标工具箱，Electron 桌面版。AI 生成技术方案、自动配图、商务标、企业知识库、标书查重、废标项检查一条龙。支持任意 OpenAI 兼容接口，也能接 Ollama、LM Studio 跑本地模型。作者实测 11 万字标书约 1 元成本。AGPL-3.0 开源，可内网自部署。",
+    website_url: "https://yibiao.pro/", logo_url: "/logos/openbidkit.png", category_id: 6, category_name: "AI 办公", category_slug: "office",
+    internal_url: "http://192.168.2.120/", internal_label: "内网地址",
+    pricing: "free", supports_chinese: true, available_in_china: true, featured: true,
+    use_cases: [
+      "小企业没有专职标书岗，先用它出技术方案初稿",
+      "交标前跑一遍查重和废标项检查，做机器初审",
+      "甲方资料涉密，接本地模型在内网跑，文档不出内网",
+    ],
+    editor_note: "AGPL-3.0 二次分发要开源；查重和废标项检查只当辅助，终审必须人工过；涉密标书别走公有 API，接本地模型。",
+    download: {
+      label: "下载桌面客户端", url: "https://github.com/FB208/OpenBidKit_Yibiao/releases/latest",
+      format: "Win / macOS / Linux",
+      license: "AGPL-3.0",
+    },
+  },
+  {
+    id: 81, name: "WeKnora", slug: "weknora", tagline: "腾讯开源知识库，文档变可查询的 RAG",
+    description: "腾讯开源的 LLM 知识平台，把 PDF / Word / PPT 等文档变成可检索的 RAG 知识库，带引用问答、ReAct 推理 Agent 和自动维护的 Wiki。31 家模型厂商、9 种向量库、飞书/企微/钉钉等数据源都能接，Docker Compose 或单二进制部署，支持离线私有化。",
+    website_url: "https://weknora.weixin.qq.com", logo_url: "/logos/weknora.png", category_id: 12, category_name: "模型与平台", category_slug: "platform",
+    internal_url: "http://192.168.2.148:8090/", internal_label: "内网地址",
+    pricing: "free", supports_chinese: true, available_in_china: true, featured: true,
+    use_cases: [
+      "团队文档散在飞书、Confluence，做一个统一问答入口",
+      "资料涉密，内网私有化部署，模型也走本地 Ollama",
+      "把历史项目文档自动整理成 Wiki，少问人",
+    ],
+    editor_note: "检索质量取决于切分和 rerank 配置，先拿一个小知识库试；star 多但 issue 也多，升级前看 CHANGELOG；许可证是 MIT 正文 + 腾讯声明。",
+    download: {
+      label: "GitHub 仓库", url: "https://github.com/Tencent/WeKnora",
+      format: "Go / Docker / K8s",
+      license: "MIT",
+    },
+  },
+  {
+    id: 82, name: "太乙罗盘", slug: "taiyi-luopan", tagline: "商机到开票一条线，AI 补客户信息",
+    description: "自建的业财一体系统，从商机、方案、报价、合同一路管到发票开具与回款，AI 自动补齐客户信息，IM 里按节点推送审批和提醒，内部项目提成也一并算清。合同、回款、发票与人员权限收在同一套后台，当前 V1.7.17。",
+    logo_url: "/logos/taiyi-luopan.png", category_id: 6, category_name: "AI 办公", category_slug: "office",
+    internal_url: "https://finance-int.tyeeai.com/", internal_label: "内网地址",
+    pricing: "free", supports_chinese: true, available_in_china: true, featured: true,
+    use_cases: [
+      "销售从商机一路推到合同，报价和条款不用来回对数",
+      "开票、回款、提成自动对齐，月底不再手工做表",
+      "客户信息 AI 先补一版，业务只做确认",
+    ],
+    editor_note: "只在内网可访问；AI 补全的客户信息属于推测结果，关键字段仍需人工确认。",
+  },
+  {
+    id: 83, name: "ICM Architect", slug: "icm-architect", tagline: "用文件夹结构当 Agent 架构",
+    description: "把流程、想法或一个乱掉的文件夹，整理成 agent 能直接接手的工作区：编号文件夹管步骤顺序，层级管上下文范围，markdown 管状态，不写编排代码。有 build 与 restructure 两种模式，产出是纯文件夹加 AGENTS.md，Codex、Claude Code、Gemini CLI 都能直接读。",
+    website_url: "https://github.com/RinDig/icm-architect", logo_url: "/logos/icm-architect.png", category_id: 11, category_name: "AI 技能", category_slug: "skills",
+    pricing: "free", supports_chinese: false, available_in_china: true, featured: true,
+    use_cases: [
+      "手上的资料夹越堆越乱，想改成 agent 能自己找到下一步的结构",
+      "长流程（调研→成稿→校验）不想写多智能体编排，用编号文件夹串起来",
+      "交接给同事或换一个 agent，打开文件夹就知道进行到哪一步",
+    ],
+    editor_note: "技能目录必须就叫 icm-architect；它不装运行时，产出是纯 markdown 文件夹；10 月后没新提交、19 个 open issue，用前翻一眼；每个节点都要配 check，否则错一步会被后面放大。",
+    download: {
+      label: "下载 ZIP", url: "https://github.com/RinDig/icm-architect/archive/refs/heads/main.zip",
+      format: "ZIP",
+      license: "MIT",
+      note: "解压后目录名保持 icm-architect，放进 agent 的 skills 目录",
+    },
+  },
 ];
 
 export function getToolBySlug(slug: string) {
