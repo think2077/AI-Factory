@@ -546,7 +546,7 @@ export const tools: Tool[] = [
     id: 79, name: "Easel", slug: "easel", tagline: "开源社媒 Agent，从找热点到发布全流程",
     description: "浙大 REAL 实验室开源的社交媒体 Agent 工作台，把 OpenClaw、账号画像和 113 个内容技能串起来，按发现热点、策划选题、创作图文视频、发布、复盘五段推进。能直连小红书、抖音、知乎、B 站，把历史表现沉淀回账号画像。Apache-2.0，可自部署，推荐用 Web 前端。",
     website_url: "https://github.com/ZJU-REAL/Easel", logo_url: "/logos/easel.png", category_id: 10, category_name: "智能体", category_slug: "agent",
-    internal_url: "http://192.168.2.123:7860/", internal_label: "内网地址",
+    internal_url: "http://192.168.2.112:7860/", internal_label: "内网地址",
     pricing: "free", supports_chinese: true, available_in_china: true, featured: true,
     use_cases: [
       "一个人运营多个平台，热点发现到发布都在一个工作台里",
@@ -559,7 +559,7 @@ export const tools: Tool[] = [
     id: 80, name: "OpenBidKit 易标", slug: "openbidkit", tagline: "开源 AI 标书工具，一份标书一块钱",
     description: "易标投标工具箱，Electron 桌面版。AI 生成技术方案、自动配图、商务标、企业知识库、标书查重、废标项检查一条龙。支持任意 OpenAI 兼容接口，也能接 Ollama、LM Studio 跑本地模型。作者实测 11 万字标书约 1 元成本。AGPL-3.0 开源，可内网自部署。",
     website_url: "https://yibiao.pro/", logo_url: "/logos/openbidkit.png", category_id: 6, category_name: "AI 办公", category_slug: "office",
-    internal_url: "http://192.168.2.120/", internal_label: "内网地址",
+    internal_url: "http://192.168.2.110/", internal_label: "内网地址",
     pricing: "free", supports_chinese: true, available_in_china: true, featured: true,
     use_cases: [
       "小企业没有专职标书岗，先用它出技术方案初稿",
@@ -651,6 +651,13 @@ export const tools: Tool[] = [
     },
   },
 ];
+
+/**
+ * 展示顺序：后收录的排在前面。
+ * id 由 add_tool.py 按 max+1 分配，所以 id 越大越新，这里统一倒序，
+ * 数组本身在文件里仍保持追加顺序，不影响脚本解析。
+ */
+tools.sort((a, b) => b.id - a.id);
 
 export function getToolBySlug(slug: string) {
   return tools.find((tool) => tool.slug === slug) ?? null;
